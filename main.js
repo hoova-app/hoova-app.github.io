@@ -13,6 +13,7 @@
   const EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)';
   const EASE_IN_OUT = 'cubic-bezier(.77, 0, .175, 1)';
   const GITHUB = 'https://github.com/Teay2026/hoova';
+  const STORE = 'https://apps.microsoft.com/detail/9PKNWZ7WTR46';
 
   const heroDemo = $('.demo');
   const word = $('.word');
@@ -188,15 +189,21 @@
     });
   }
 
-  // Hors d'un Mac, les boutons disent que Hoova est pour Mac, et mènent à GitHub.
+  // On a Windows PC, the buttons lead to the Microsoft Store. Anywhere else but a Mac, they say which computers
+  // Hoova is for, and lead to GitHub.
   function adaptToDevice() {
     const mac = /Macintosh|Mac OS X/.test(navigator.userAgent) && navigator.maxTouchPoints < 2;
     if (mac) return;
+    const windows = /Windows NT/.test(navigator.userAgent);
     for (const button of $$('[data-download]')) {
-      button.textContent = 'Hoova is for Mac';
-      button.href = GITHUB;
+      button.textContent = windows ? 'Download for Windows' : 'For Mac and Windows';
+      button.href = windows ? STORE : GITHUB;
     }
-    for (const line of $$('[data-fine]')) line.textContent = 'Free and open source. Open this page on a Mac to download it.';
+    for (const line of $$('[data-fine]')) {
+      line.textContent = windows
+        ? 'Free and open source. For Windows 11, from the Microsoft Store.'
+        : 'Free and open source. Open this page on a Mac or a Windows PC to download it.';
+    }
   }
 
   /* Ses places. Chacune a une scène (l'élément où il se pose), un bord (où il se tient), et une pose : debout, ou
